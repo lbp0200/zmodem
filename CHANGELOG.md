@@ -1,3 +1,12 @@
+## 0.0.11
+
+- Fix: `ZFIN` is no longer swallowed by the state-specific wildcard cases in
+  `ZModemCore._handleFrame`. Previously a `ZFIN` frame arriving while the core
+  was in `receivedFileProposal` or `receivingContent` was silently dropped (the
+  wildcard `case (state, _)` matched before the `(_, ZFIN)` case), so a session
+  could not be ended from those states. `ZFIN` is now handled up front, before
+  the switch.
+
 ## 0.0.8
 
 - ZFrame unified frame type replaces ZModemHeader/ZModemDataPacket in parser output

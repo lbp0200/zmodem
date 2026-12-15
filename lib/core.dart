@@ -108,6 +108,16 @@ class ZModemCore {
   }
 
   ZModemEvent? _handleFrame(ZFrame frame) {
+    // ZFIN terminates the session from any state. Handle it up front so the
+    // state-specific wildcard cases below (sInit, receivedFileProposal,
+    // receivingContent) cannot swallow it. A ZFIN *data subpacket* is
+    // malformed and is deliberately not treated as a session end.
+    if (frame.type == consts.ZFIN &&
+        frame.format != ZFrameFormat.dataSubpacket) {
+      _enqueue(ZModemHeader.fin());
+      return _emitEvent(ZModemState.fin, ZSessionFinishedEvent());
+    }
+
     switch ((_state, frame.type)) {
       case (ZModemState.init, consts.ZRINIT):
         return _emitEvent(ZModemState.readyToSend, ZReadyToSendEvent());
@@ -125,10 +135,6 @@ class ZModemCore {
       case (ZModemState.rInit, consts.ZFILE):
         _enterState(ZModemState.receivedFileProposal);
         return null;
-
-      case (ZModemState.rInit, consts.ZFIN):
-        _enqueue(ZModemHeader.fin());
-        return _emitEvent(ZModemState.fin, ZSessionFinishedEvent());
 
       case (ZModemState.rqInit, consts.ZRINIT):
         return _emitEvent(ZModemState.readyToSend, ZReadyToSendEvent());
@@ -179,11 +185,6 @@ class ZModemCore {
 
       case (ZModemState.sendingContent, consts.ZSKIP):
         return _emitEvent(ZModemState.readyToSend, ZFileSkippedEvent());
-
-      case (_, consts.ZFIN):
-        if (frame.format == ZFrameFormat.dataSubpacket) break;
-        _enqueue(ZModemHeader.fin());
-        return _emitEvent(ZModemState.fin, ZSessionFinishedEvent());
     }
     return null;
   }
