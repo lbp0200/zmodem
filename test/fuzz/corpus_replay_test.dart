@@ -36,8 +36,11 @@ void main() {
         while (bulkParser.moveNext()) {
           bulkFrames.add(bulkParser.current);
         }
-        expect(bulkFrames, isNotEmpty,
-            reason: 'Seed ${file.path} produced no frames');
+        expect(
+          bulkFrames,
+          isNotEmpty,
+          reason: 'Seed ${file.path} produced no frames',
+        );
 
         // Fragmented parse (byte-by-byte must match)
         final fragmentParser = ZModemParser();
@@ -49,9 +52,12 @@ void main() {
           fragmentFrames.add(fragmentParser.current);
         }
 
-        expect(fragmentFrames.length, bulkFrames.length,
-            reason:
-                'Byte-at-a-time parsing of ${file.path} gave different frame count');
+        expect(
+          fragmentFrames.length,
+          bulkFrames.length,
+          reason:
+              'Byte-at-a-time parsing of ${file.path} gave different frame count',
+        );
         for (var i = 0; i < bulkFrames.length; i++) {
           expect(fragmentFrames[i].type, bulkFrames[i].type);
           expect(fragmentFrames[i].format, bulkFrames[i].format);

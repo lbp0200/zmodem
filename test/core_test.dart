@@ -38,10 +38,9 @@ void main() {
       expect(server.receive(client.dataToSend()), [isA<ZReadyToSendEvent>()]);
 
       server.finishSession();
-      expect(
-        client.receive(server.dataToSend()),
-        [isA<ZSessionFinishedEvent>()],
-      );
+      expect(client.receive(server.dataToSend()), [
+        isA<ZSessionFinishedEvent>(),
+      ]);
     });
 
     test('cancel sequence resets session', () {

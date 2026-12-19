@@ -9,6 +9,7 @@
 import 'dart:io';
 
 import 'package:zmodem_lbp/src/consts.dart' as consts;
+
 void main() {
   final separator = '─' * 56;
   print('');
@@ -29,13 +30,15 @@ void main() {
   _metric('Read model', 'sequential, queue-driven, no max capacity');
 
   _section('Metrics counters');
-  _metric('Available counters',
-      'framesParsed, hexHeadersParsed, binaryHeadersParsed, '
-      'dataSubpacketsParsed, invalidCrcCount, dirtyCharCount, '
-      'cancelCount, stateTransitions, timeoutsFired, '
-      'sessionCancellations, totalDataBytesReceived, '
-      'totalDataBytesSent, fileTransfers, '
-      'dataPacketsWithReply, dataPacketReplyWait');
+  _metric(
+    'Available counters',
+    'framesParsed, hexHeadersParsed, binaryHeadersParsed, '
+        'dataSubpacketsParsed, invalidCrcCount, dirtyCharCount, '
+        'cancelCount, stateTransitions, timeoutsFired, '
+        'sessionCancellations, totalDataBytesReceived, '
+        'totalDataBytesSent, fileTransfers, '
+        'dataPacketsWithReply, dataPacketReplyWait',
+  );
 
   _section('Test suite');
   _metric('CI tests', 'core_test.dart + src/ + corpus_replay + fragmentation');

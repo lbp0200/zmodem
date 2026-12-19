@@ -66,8 +66,14 @@ void main() {
       for (var i = 0; i < sessionData.length; i += 100) {
         final end = (i + 50).clamp(0, sessionData.length);
         final segment = sessionData.sublist(i, end);
-        final noise =
-            Uint8List.fromList([0x00, 0xFF, 0x55, ...segment, 0xAA, 0xBB]);
+        final noise = Uint8List.fromList([
+          0x00,
+          0xFF,
+          0x55,
+          ...segment,
+          0xAA,
+          0xBB,
+        ]);
         final parser = ZModemParser();
         parser.addData(noise);
         // Should not crash. May or may not produce frames.
